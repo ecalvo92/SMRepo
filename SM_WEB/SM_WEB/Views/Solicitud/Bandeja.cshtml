@@ -44,7 +44,10 @@
                             <td>@solicitud.NombreEstado</td>
                             <td>
 
-                                Cancelar
+                                <a class="@(solicitud.NombreEstado == "Abierto" ? "btn-cancelar cursor-pointer" : "cursor-not-allowed")"
+                                    data-id="@solicitud.IdSolicitud" data-titulo="@solicitud.Titulo">
+                                    <i class="bi bi-trash fs-4"></i>
+                                </a>
 
                                 Descargar
 

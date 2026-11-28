@@ -7,3 +7,43 @@
     })
 
 });
+
+$(document).on("click", ".btn-cancelar", function () {
+
+    var id = $(this).data("id");
+    var titulo = $(this).data("titulo");
+
+    Swal.fire({
+        text: "Desea cancelar la solicitud " + titulo + "?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Sí",
+        cancelButtonText: "No"
+    }).then((result) => {
+
+        if (!result.isConfirmed)
+            return;
+
+        $.ajax({
+            method: "POST",
+            url: "/Solicitud/CancelarSolicitud",
+            data: {
+                "id": id
+            },
+            dataType: "json",
+            success: function (data) {
+
+                Swal.fire({
+                    title: "Información",
+                    text: data,
+                    icon: "info",
+                    confirmButtonText: "Aceptar"
+                }).then(() => {
+                    location.reload();
+                });
+            }
+        });
+
+    });
+
+});

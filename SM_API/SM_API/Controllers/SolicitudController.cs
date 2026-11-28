@@ -30,5 +30,24 @@ namespace SM_API.Controllers
 
             return Ok(response);
         }
+
+        [HttpDelete]
+        [Route("CancelarSolicitud")]
+        public IActionResult CancelarSolicitud(int id)
+        {
+            using var context = new SqlConnection(_configuration.GetValue<string>("ConnectionStrings:DefaultConnection"));
+
+            var parametros = new DynamicParameters();
+            parametros.Add("@IdSolicitud", id);
+            parametros.Add("@IdUsuarioRegular", _password.ObtenerConsecutivoToken());
+
+            var response = context.Execute("sp_CancelarSolicitud", parametros);
+
+            if (response <= 0)
+                return UnprocessableEntity("No se canceló su solicitud correctamente");
+
+            return Ok("Se canceló su solicitud correctamente");
+        }
+
     }
 }
