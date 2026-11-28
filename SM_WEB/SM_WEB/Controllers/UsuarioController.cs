@@ -87,7 +87,7 @@ namespace SM_WEB.Controllers
 
             if (response.StatusCode == HttpStatusCode.OK)
             {
-                var datos = response.Content.ReadFromJsonAsync<UsuarioResponse>().Result;
+                var datos = response.Content.ReadFromJsonAsync<UsuarioResponseModel>().Result;
                 var perfil = new PerfilUsuarioViewModel()!;
                 perfil.DatosPersonales.CorreoElectronico = datos!.CorreoElectronico;
                 perfil.DatosPersonales.Identificacion = datos!.Identificacion;

@@ -21,7 +21,7 @@ namespace SM_API.Controllers
             var parametros = new DynamicParameters();
             parametros.Add("@CorreoElectronico", model.CorreoElectronico);
 
-            var response = context.QueryFirstOrDefault<UsuarioResponse>("sp_IniciarSesionUsuario", parametros);
+            var response = context.QueryFirstOrDefault<UsuarioResponseModel>("sp_IniciarSesionUsuario", parametros);
 
             if (response == null || !BCrypt.Net.BCrypt.Verify(model.Contrasenna, response.Contrasenna))
                 return NotFound("No se validó la información correctamente");
@@ -61,7 +61,7 @@ namespace SM_API.Controllers
             var parametros = new DynamicParameters();
             parametros.Add("@Identificacion", model.Identificacion);
 
-            var response = context.QueryFirstOrDefault<UsuarioResponse>("sp_ConsultarIdentificacion", parametros);
+            var response = context.QueryFirstOrDefault<UsuarioResponseModel>("sp_ConsultarIdentificacion", parametros);
 
             if (response == null)
                 return NotFound("No se validó la información correctamente");

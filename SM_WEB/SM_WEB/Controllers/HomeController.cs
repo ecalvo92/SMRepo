@@ -29,13 +29,14 @@ namespace SM_WEB.Controllers
 
             if (response.StatusCode == HttpStatusCode.OK)
             {
-                var datos = response.Content.ReadFromJsonAsync<UsuarioResponse>().Result;
+                var datos = response.Content.ReadFromJsonAsync<UsuarioResponseModel>().Result;
 
                 HttpContext.Session.SetInt32("Autenticado", 1);
                 HttpContext.Session.SetInt32("ConsecutivoUsuario", datos!.IdUsuario);
                 HttpContext.Session.SetString("Nombre", datos!.NombreCompleto);
                 HttpContext.Session.SetString("Rol", datos!.NombreRol);
                 HttpContext.Session.SetString("Token", datos!.Token);
+                HttpContext.Session.SetInt32("ConsecutivoRol", datos!.IdRol);
 
                 return RedirectToAction("Index", "Home");
             }

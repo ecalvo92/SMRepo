@@ -1,0 +1,67 @@
+﻿@model List<SolicitudResponseModel>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Mis Solicitudes</h1>
+        <p class="page-subtitle">Consulte el estado de sus solicitudes.</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    <div class="alert alert-danger text-center" role="alert">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="row">
+    <div class="col-xl-12">
+
+        <div class="card">
+
+            <table class="table" id="tablaPrincipal">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Título</th>
+                        <th>Fecha Registro</th>
+                        <th>Fecha Finalización</th>
+                        <th>Responsable</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var solicitud in Model)
+                    {
+                        <tr>
+                            <td>@solicitud.IdSolicitud</td>
+                            <td>@solicitud.Titulo</td>
+                            <td>@solicitud.FechaRegistro</td>
+                            <td>@solicitud.FechaFinalizacion</td>
+                            <td>@solicitud.NombreAdmin</td>
+                            <td>@solicitud.NombreEstado</td>
+                            <td>
+
+                                Cancelar
+
+                                Descargar
+
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/consultaSolicitudes.js" asp-append-version="true"></script>
+}
+

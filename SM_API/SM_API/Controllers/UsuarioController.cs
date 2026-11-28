@@ -40,7 +40,7 @@ namespace SM_API.Controllers
             var parametros = new DynamicParameters();
             parametros.Add("@IdUsuario", model.IdUsuario);
 
-            var response = context.QueryFirstOrDefault<UsuarioResponse>("sp_ConsultarIdUsuario", parametros);
+            var response = context.QueryFirstOrDefault<UsuarioResponseModel>("sp_ConsultarIdUsuario", parametros);
 
             if (response == null)
                 return UnprocessableEntity("No se encontró el usuario");
