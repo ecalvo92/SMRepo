@@ -49,5 +49,24 @@ namespace SM_API.Controllers
             return Ok("Se canceló su solicitud correctamente");
         }
 
+        [HttpPost]
+        [Route("RegistrarSolicitud")]
+        public IActionResult RegistrarSolicitud(RegistrarSolicitudUsuarioModel model)
+        {
+            using var context = new SqlConnection(_configuration.GetValue<string>("ConnectionStrings:DefaultConnection"));
+
+            var parametros = new DynamicParameters();
+            parametros.Add("@Titulo", model.titulo);
+            parametros.Add("@Descripcion", model.descripcion);
+            parametros.Add("@IdUsuarioRegular", _password.ObtenerConsecutivoToken());
+
+            var response = context.QuerySingle<int>("sp_RegistroSolicitud", parametros);
+
+            if (response <= 0)
+                return UnprocessableEntity("No se registró su solicitud correctamente");
+
+            return Ok(response);
+        }
+
     }
 }
