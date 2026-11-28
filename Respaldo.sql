@@ -83,21 +83,7 @@ GO
 
 SET IDENTITY_INSERT [dbo].[Solicitud] ON 
 GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (1, N'Se dañó el mouse', N'El mouse dejó de funcionar y yo no toqué nada', CAST(N'2026-11-21T13:18:31.407' AS DateTime), CAST(N'2026-11-21T13:23:52.617' AS DateTime), 1, 2, 3, N'Solicitud cancelada por el usuario')
-GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (2, N'Se dañó el mouse', N'El mouse dejó de funcionar y yo no toqué nada', CAST(N'2026-11-21T13:18:44.487' AS DateTime), NULL, 1, 3, 1, NULL)
-GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (3, N'Se dañó el mouse', N'El mouse dejó de funcionar y yo no toqué nada', CAST(N'2026-11-21T13:19:10.903' AS DateTime), NULL, 1, 3, 1, NULL)
-GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (4, N'Se dañó el mouse', N'El mouse dejó de funcionar y yo no toqué nada', CAST(N'2026-11-21T13:19:26.863' AS DateTime), CAST(N'2026-11-21T13:24:12.730' AS DateTime), 1, 2, 3, N'Solicitud cancelada por el usuario')
-GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (5, N'Se dañó el TECLADO', N'El TECLADO dejó de funcionar y yo no toqué nada', CAST(N'2026-11-21T13:24:45.527' AS DateTime), NULL, 1, 2, 1, NULL)
-GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (6, N'Se dañó el TECLADO', N'El TECLADO dejó de funcionar y yo no toqué nada', CAST(N'2026-11-21T13:25:01.340' AS DateTime), NULL, 1, 2, 1, NULL)
-GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (7, N'Se dañó el TECLADO', N'El TECLADO dejó de funcionar y yo no toqué nada', CAST(N'2026-11-21T13:25:18.100' AS DateTime), NULL, 1, 2, 1, NULL)
-GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (8, N'Se dañó el TECLADO', N'El TECLADO dejó de funcionar y yo no toqué nada', CAST(N'2026-11-21T13:25:45.250' AS DateTime), NULL, 1, 3, 1, NULL)
+INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (1, N'Se dañó el mouse', N'Estaba trabajando normalmente y el mouse dejó de funcionar, ocupo cambio de baterías.', CAST(N'2026-11-28T10:55:46.630' AS DateTime), NULL, 1, 2, 1, NULL)
 GO
 SET IDENTITY_INSERT [dbo].[Solicitud] OFF
 GO
@@ -120,6 +106,8 @@ GO
 INSERT [dbo].[Usuario] ([IdUsuario], [Identificacion], [NombreCompleto], [CorreoElectronico], [Contrasenna], [Estado], [IdRol]) VALUES (2, N'603700873', N'FLOR DE LIZ MARTINEZ GARCIA', N'flordelismg07@gmail.com', N'$2a$11$YDQKwTpbQMvWF5RR5OJXT.3FdYRTk5aHXDlKetL7DmNKMcVPUlwHi', 1, 2)
 GO
 INSERT [dbo].[Usuario] ([IdUsuario], [Identificacion], [NombreCompleto], [CorreoElectronico], [Contrasenna], [Estado], [IdRol]) VALUES (3, N'118110028', N'HERMES JOSUE QUESADA MONTERO', N'hquesada10028@ufide.ac.cr', N'$2a$11$RZri2u8f9zWoppBTFfLcsu869JzJEZHk6W2BQN9hrOP1Ycninx91.', 1, 2)
+GO
+INSERT [dbo].[Usuario] ([IdUsuario], [Identificacion], [NombreCompleto], [CorreoElectronico], [Contrasenna], [Estado], [IdRol]) VALUES (4, N'117470918', N'JOSE ANDRES SEQUEIRA JIMENEZ', N'jsequeira70918@ufide.ac.cr', N'$2a$11$TWibCqMiqosAFZRAWKo9au0tLgIVvdtrnN4StbOnwtneD4YvAKgEq', 1, 2)
 GO
 SET IDENTITY_INSERT [dbo].[Usuario] OFF
 GO
@@ -224,6 +212,26 @@ BEGIN
 END
 GO
 
+CREATE PROCEDURE [dbo].[sp_ConsultarSolicitudesUsuario]
+	@IdUsuario	INT
+AS
+BEGIN
+
+    SELECT  IdSolicitud,
+            Titulo,
+            Descripcion,
+            FechaRegistro,
+            FechaFinalizacion,
+            U.NombreCompleto 'NombreAdmin',
+            SE.NombreEstado  'NombreEstado'
+      FROM  Solicitud S
+      INNER JOIN Usuario U ON S.IdUsuarioAdmin = U.IdUsuario
+      INNER JOIN SolicitudEstado SE ON S.IdEstado = SE.IdEstado
+    WHERE  IdUsuarioRegular = @IdUsuario
+
+END
+GO
+
 CREATE PROCEDURE [dbo].[sp_IniciarSesionUsuario]
 	@CorreoElectronico	nvarchar(100)
 AS
@@ -271,11 +279,12 @@ BEGIN
     GROUP BY U.IdUsuario
     ORDER BY COUNT(S.IdSolicitud), NEWID()
 
-
     INSERT INTO Solicitud (Titulo,Descripcion,FechaRegistro,FechaFinalizacion
            ,IdUsuarioRegular,IdUsuarioAdmin,IdEstado,Solucion)
     VALUES (@Titulo,@Descripcion,GETDATE(),NULL,
             @IdUsuarioRegular,@IdUsuarioAdmin,1,NULL)
+
+    SELECT SCOPE_IDENTITY() AS 'IdSolicitud'
 
 END
 GO
