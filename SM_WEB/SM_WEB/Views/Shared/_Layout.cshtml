@@ -6,7 +6,6 @@
     var partes = nombre.Split(' ', StringSplitOptions.RemoveEmptyEntries);
     var iniciales = partes.Length > 3 ? $"{partes[0][0]}{partes[2][0]}".ToUpper() : partes.Length > 1 ? $"{partes[0][0]}{partes[1][0]}".ToUpper() : nombre.Length > 0 ? nombre[..1].ToUpper() : string.Empty;
 }
-}
 
 <!DOCTYPE html>
 <html lang="en">
