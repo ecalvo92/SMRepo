@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SM_WEB.Models;
 using System.Net;
+using System.Net.Http.Headers;
 
 namespace SM_WEB.Controllers
 {
@@ -157,7 +158,25 @@ namespace SM_WEB.Controllers
         [HttpGet]
         public IActionResult Index()
         {
-            return View();
+            using var client = _httpClient;
+            var url = string.Empty;
+
+            if(HttpContext.Session.GetInt32("ConsecutivoRol") == 1)
+                url = _configuration.GetValue<string>("Variables:ApiBaseUrl") + "Solicitud/ConsultarSolicitudesUsuario";
+            else
+                url = _configuration.GetValue<string>("Variables:ApiBaseUrl") + "Solicitud/ConsultarSolicitudesAdmin";
+
+            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", HttpContext.Session.GetString("Token"));
+            var response = client.GetAsync(url).Result;
+
+            if (response.StatusCode == HttpStatusCode.OK)
+            {
+                var datos = response.Content.ReadFromJsonAsync<List<SolicitudResponseModel>>().Result;
+                return View(datos);
+            }
+
+            ViewBag.Mensaje = response.Content.ReadAsStringAsync().Result;
+            return View(new List<SolicitudResponseModel>());
         }
     }
 }

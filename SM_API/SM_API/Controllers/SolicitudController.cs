@@ -31,6 +31,23 @@ namespace SM_API.Controllers
             return Ok(response);
         }
 
+        [HttpGet]
+        [Route("ConsultarSolicitudesAdmin")]
+        public IActionResult ConsultarSolicitudesAdmin()
+        {
+            using var context = new SqlConnection(_configuration.GetValue<string>("ConnectionStrings:DefaultConnection"));
+
+            var parametros = new DynamicParameters();
+            parametros.Add("@IdUsuario", _password.ObtenerConsecutivoToken());
+
+            var response = context.Query<SolicitudResponseModel>("sp_ConsultarSolicitudesAdmin", parametros);
+
+            if (!response.Any())
+                return NotFound("No se encontraron solicitudes registradas");
+
+            return Ok(response);
+        }
+
         [HttpDelete]
         [Route("CancelarSolicitud")]
         public IActionResult CancelarSolicitud(int id)

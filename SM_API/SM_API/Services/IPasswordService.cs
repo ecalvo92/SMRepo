@@ -7,5 +7,7 @@
         Task EnviarCorreo(string to, string subject, string htmlBody);
         string GenerarToken(int idUsuario, int idRol, string nombreCompleto);
         int ObtenerConsecutivoToken();
+        int ObtenerRolToken();
+        string ObtenerNombreToken();
     }
 }

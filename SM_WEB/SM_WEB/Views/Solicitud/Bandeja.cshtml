@@ -40,8 +40,9 @@
                         <tr>
                             <td>@solicitud.IdSolicitud</td>
                             <td>@solicitud.Titulo</td>
-                            <td>@solicitud.FechaRegistro</td>
-                            <td>@solicitud.FechaFinalizacion</td>
+                            <td>@solicitud.FechaRegistro.ToString("dd/MM/yyyy hh:mm tt")</td>
+                            <td>@(solicitud.FechaFinalizacion.Year == 1 ? "" : 
+                                solicitud.FechaFinalizacion.ToString("dd/MM/yyyy hh:mm tt"))</td>
                             <td>@solicitud.NombreAdmin</td>
                             <td>@solicitud.NombreEstado</td>
                             <td>

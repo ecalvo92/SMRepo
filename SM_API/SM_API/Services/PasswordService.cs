@@ -106,5 +106,17 @@ namespace SM_API.Services
             var valor = _httpContext.HttpContext?.User?.FindFirst("IdUsuario")?.Value;
             return int.TryParse(valor, out var id) ? id : 0;
         }
+
+        public int ObtenerRolToken()
+        {
+            var valor = _httpContext.HttpContext?.User?.FindFirst("IdRol")?.Value;
+            return int.TryParse(valor, out var id) ? id : 0;
+        }
+
+        public string ObtenerNombreToken()
+        {
+            var valor = _httpContext.HttpContext?.User?.FindFirst("NombreCompleto")?.Value;
+            return valor ?? string.Empty;
+        }
     }
 }
