@@ -85,5 +85,23 @@ namespace SM_API.Controllers
             return Ok(response);
         }
 
+        [HttpPut]
+        [Route("AtenderSolicitud")]
+        public IActionResult AtenderSolicitud(AtenderSolicitudModel model)
+        {
+            using var context = new SqlConnection(_configuration.GetValue<string>("ConnectionStrings:DefaultConnection"));
+
+            var parametros = new DynamicParameters();
+            parametros.Add("@IdSolicitud", model.IdSolicitud);
+            parametros.Add("@IdUsuarioAdmin", _password.ObtenerConsecutivoToken());
+            parametros.Add("@Solucion", model.Solucion);
+
+            var response = context.Execute("sp_AtenderSolicitud", parametros);
+
+            if (response <= 0)
+                return UnprocessableEntity("No se actualizó su solicitud correctamente");
+
+            return Ok(response);
+        }
     }
 }

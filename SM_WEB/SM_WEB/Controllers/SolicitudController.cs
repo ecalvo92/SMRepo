@@ -40,6 +40,25 @@ namespace SM_WEB.Controllers
             return Json(datos);
         }
 
+        [HttpPost]
+        public IActionResult AtenderSolicitud(int id, string solucion)
+        {
+            var model = new AtenderSolicitudModel
+            {
+                IdSolicitud = id,
+                Solucion = solucion
+            };
+
+            using var client = _httpClient;
+
+            var url = _configuration.GetValue<string>("Variables:ApiBaseUrl") + "Solicitud/AtenderSolicitud";
+            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", HttpContext.Session.GetString("Token"));
+            var response = client.PutAsJsonAsync(url, model).Result;
+
+            var datos = response.Content.ReadAsStringAsync().Result;
+            return Json(datos);
+        }
+
         [HttpGet]
         public IActionResult RegistrarSolicitud()
         {
