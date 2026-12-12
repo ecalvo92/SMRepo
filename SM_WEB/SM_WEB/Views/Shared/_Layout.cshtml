@@ -2,6 +2,7 @@
     var nombre = Context.Session.GetString("Nombre") ?? string.Empty;
     var rol = Context.Session.GetString("Rol") ?? string.Empty;
     var idRol = Context.Session.GetInt32("ConsecutivoRol") ?? 0;
+    var layoutToken = Context.Session.GetString("Token") ?? string.Empty;
 
     var partes = nombre.Split(' ', StringSplitOptions.RemoveEmptyEntries);
     var iniciales = partes.Length > 3 ? $"{partes[0][0]}{partes[2][0]}".ToUpper() : partes.Length > 1 ? $"{partes[0][0]}{partes[1][0]}".ToUpper() : nombre.Length > 0 ? nombre[..1].ToUpper() : string.Empty;
@@ -60,6 +61,7 @@
                         <a asp-action="Chat" asp-controller="Contacto" class="sidebar-menu-link" id="menu-overview" title="Overview">
                             <i class="bi bi-chat"></i>
                             <span>Contacto</span>
+                            <span id="badgeContacto" class="badge bg-danger ms-auto" style="display: none;"></span>
                         </a>
                     </li>
 
@@ -90,7 +92,6 @@
 
             <!-- Mid navbar: search pill -->
             <div class="navbar-search-wrapper">
-
             </div>
 
             <!-- Right actions -->
@@ -142,6 +143,15 @@
 
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.js" asp-append-version="true"></script>
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.js" asp-append-version="true"></script>
+
+    @inject IConfiguration _config
+    @if (!string.IsNullOrEmpty(layoutToken))
+    {
+        <meta id="notificacionesMeta" data-token="@layoutToken" data-url-hub="@_config["Variables:UrlHub"]" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+        <script src="~/js/layout-notifications.js" asp-append-version="true"></script>
+    }
+
     @RenderSection("Scripts", required: false)
 
 </body>
