@@ -9,5 +9,7 @@
         int ObtenerConsecutivoToken();
         int ObtenerRolToken();
         string ObtenerNombreToken();
+        Task<bool?> EsConversacionDeportiva(string mensaje);
+        Task<bool?> EsConversacionInapropiada(string mensaje);
     }
 }

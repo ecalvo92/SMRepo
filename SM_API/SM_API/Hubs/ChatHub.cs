@@ -3,12 +3,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Data.SqlClient;
 using SM_API.Models;
+using SM_API.Services;
 using System.Security.Claims;
 
 namespace SM_API.Hubs
 {
     [Authorize]
-    public class ChatHub(IConfiguration _configuration) : Hub
+    public class ChatHub(IConfiguration _configuration, IPasswordService _password) : Hub
     {
         public override async Task OnConnectedAsync()
         {
@@ -29,6 +30,12 @@ namespace SM_API.Hubs
         {
             if (!TieneAcceso(idSolicitud))
                 throw new HubException("No tienes acceso a esta sala.");
+
+            if(await _password.EsConversacionDeportiva(mensaje) == true)
+                throw new HubException("No se permiten mensajes deportivos en esta sala.");
+
+            if (await _password.EsConversacionInapropiada(mensaje) == true)
+                throw new HubException("No se permiten mensajes inapropiados en esta sala.");
 
             using var context = new SqlConnection(_configuration.GetValue<string>("ConnectionStrings:DefaultConnection"));
 

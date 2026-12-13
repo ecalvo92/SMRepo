@@ -85,25 +85,6 @@ CREATE TABLE [dbo].[Usuario](
 ) ON [PRIMARY]
 GO
 
-SET IDENTITY_INSERT [dbo].[Mensaje] ON 
-GO
-INSERT [dbo].[Mensaje] ([IdMensaje], [Mensaje], [FechaHora], [IdUsuario], [IdSolicitud]) VALUES (1, N'Hola 😎', CAST(N'2026-12-05T10:26:17.590' AS DateTime), 1, 1)
-GO
-INSERT [dbo].[Mensaje] ([IdMensaje], [Mensaje], [FechaHora], [IdUsuario], [IdSolicitud]) VALUES (2, N'Hola', CAST(N'2026-12-05T10:27:31.453' AS DateTime), 2, 1)
-GO
-INSERT [dbo].[Mensaje] ([IdMensaje], [Mensaje], [FechaHora], [IdUsuario], [IdSolicitud]) VALUES (3, N'que pasó con mi ticket?', CAST(N'2026-12-05T10:27:42.767' AS DateTime), 1, 1)
-GO
-INSERT [dbo].[Mensaje] ([IdMensaje], [Mensaje], [FechaHora], [IdUsuario], [IdSolicitud]) VALUES (4, N'Hola', CAST(N'2026-12-05T10:28:48.350' AS DateTime), 1, 1)
-GO
-INSERT [dbo].[Mensaje] ([IdMensaje], [Mensaje], [FechaHora], [IdUsuario], [IdSolicitud]) VALUES (5, N'Que pasó?', CAST(N'2026-12-05T10:28:54.467' AS DateTime), 2, 1)
-GO
-INSERT [dbo].[Mensaje] ([IdMensaje], [Mensaje], [FechaHora], [IdUsuario], [IdSolicitud]) VALUES (6, N'dadasdsa', CAST(N'2026-12-05T10:29:04.830' AS DateTime), 1, 1)
-GO
-INSERT [dbo].[Mensaje] ([IdMensaje], [Mensaje], [FechaHora], [IdUsuario], [IdSolicitud]) VALUES (7, N'asdasdsadsa', CAST(N'2026-12-05T10:29:14.460' AS DateTime), 2, 1)
-GO
-SET IDENTITY_INSERT [dbo].[Mensaje] OFF
-GO
-
 SET IDENTITY_INSERT [dbo].[Rol] ON 
 GO
 INSERT [dbo].[Rol] ([IdRol], [NombreRol]) VALUES (1, N'Cliente')
@@ -115,7 +96,15 @@ GO
 
 SET IDENTITY_INSERT [dbo].[Solicitud] ON 
 GO
-INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (1, N'Se dañó el mouse', N'Estaba trabajando normalmente y el mouse dejó de funcionar, ocupo cambio de baterías.', CAST(N'2026-11-28T10:55:46.630' AS DateTime), NULL, 1, 2, 1, NULL)
+INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (1, N'Se dañó el mouse', N'Estaba trabajando normalmente y el mouse dejó de funcionar, ocupo cambio de baterías.', CAST(N'2026-11-28T10:55:46.630' AS DateTime), CAST(N'2026-12-12T08:20:59.027' AS DateTime), 1, 2, 3, N'Solicitud cancelada por el usuario')
+GO
+INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (2, N'Se dañó el cargador de la PC', N'asdasdasdasdas', CAST(N'2026-12-12T08:21:31.400' AS DateTime), CAST(N'2026-12-12T08:53:44.317' AS DateTime), 1, 2, 2, N'Se atendió lo necesario y tuvimos que escalar la solicitud al departamento de proveedores.')
+GO
+INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (3, N'Se dañó el cargador de la PC', N'sadasdasdasdas', CAST(N'2026-12-12T08:21:49.763' AS DateTime), NULL, 1, 4, 1, NULL)
+GO
+INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (4, N'Se dañó el cargador de la PC', N'sdasdasdasdas', CAST(N'2026-12-12T08:22:01.180' AS DateTime), NULL, 1, 3, 1, NULL)
+GO
+INSERT [dbo].[Solicitud] ([IdSolicitud], [Titulo], [Descripcion], [FechaRegistro], [FechaFinalizacion], [IdUsuarioRegular], [IdUsuarioAdmin], [IdEstado], [Solucion]) VALUES (5, N'Se dañó el cargador de la PC', N'asdasdsadas', CAST(N'2026-12-12T08:22:13.390' AS DateTime), NULL, 1, 3, 1, NULL)
 GO
 SET IDENTITY_INSERT [dbo].[Solicitud] OFF
 GO
@@ -206,6 +195,24 @@ BEGIN
 		Identificacion = @Identificacion,
 		NombreCompleto = @NombreCompleto
 	WHERE IdUsuario = @UsuarioId
+
+END
+GO
+
+CREATE PROCEDURE [dbo].[sp_AtenderSolicitud] 
+	@IdSolicitud int,
+    @IdUsuarioAdmin int,
+	@Solucion NVARCHAR(MAX)
+AS
+BEGIN
+	
+   UPDATE	Solicitud
+   SET		IdEstado = 2,
+			FechaFinalizacion = GETDATE(),
+			Solucion = @Solucion
+	WHERE	IdSolicitud = @IdSolicitud
+		AND IdUsuarioAdmin = @IdUsuarioAdmin
+		AND IdEstado = 1
 
 END
 GO
